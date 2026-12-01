@@ -181,18 +181,6 @@ html, body { width: 100%; height: 100%; overflow: hidden; }
   height: 100cqh;
 }
 
-/* Free draw's drawing area: the -500..500 square, which is as wide as the
-   stage's shorter side and centred, outlined faintly over the canvas. */
-.drawing-frame {
-  position: absolute;
-  inset: 0;
-  margin: auto;
-  width: min(100cqw, 100cqh);
-  height: min(100cqw, 100cqh);
-  border: 1px dashed rgba(224, 224, 224, 0.14);
-  pointer-events: none;
-}
-
 /* A parse or evaluation error, overlaid along the bottom of the stage while the
    canvas keeps showing the last drawing that worked. */
 .canvas-error {
