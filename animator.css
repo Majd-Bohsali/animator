@@ -181,6 +181,18 @@ html, body { width: 100%; height: 100%; overflow: hidden; }
   height: 100cqh;
 }
 
+/* Free draw's drawing area: the -500..500 square, which is as wide as the
+   stage's shorter side and centred, outlined faintly over the canvas. */
+.drawing-frame {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: min(100cqw, 100cqh);
+  height: min(100cqw, 100cqh);
+  border: 1px dashed rgba(224, 224, 224, 0.14);
+  pointer-events: none;
+}
+
 /* A parse or evaluation error, overlaid along the bottom of the stage while the
    canvas keeps showing the last drawing that worked. */
 .canvas-error {
@@ -342,20 +354,22 @@ html, body { width: 100%; height: 100%; overflow: hidden; }
 
 /* ── Free draw menu (replaces the control bar while sketching) ──────────── */
 
-/* The menu stays on one row: tighter gaps, and the size slider shrinks to
-   make room rather than anything wrapping. */
+/* The menu keeps to one row where it fits, with tight gaps and a size slider
+   that shrinks to make room. Where even that won't fit (a narrow window), it
+   wraps onto a second row rather than running off the edge, so Done is always
+   on screen. */
 .sketch-controls {
-  flex-wrap: nowrap;
-  gap: 10px;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 .sketch-controls > * { flex-shrink: 0; }
 
 .sketch-controls .control.thickness {
-  flex: 1 1 200px;
-  min-width: 0;
+  flex: 1 1 80px;
+  min-width: 80px;
   max-width: 220px;
 }
-.sketch-controls .control.thickness input[type="range"] { min-width: 40px; }
+.sketch-controls .control.thickness input[type="range"] { min-width: 32px; }
 .sketch-controls .control.thickness .control-value { min-width: 18px; }
 .sketch-controls .color-picker { width: 30px; }
 .sketch-controls .playback {
@@ -450,3 +464,23 @@ html, body { width: 100%; height: 100%; overflow: hidden; }
 .sketch-theme .cm-activeLine,
 .sketch-theme .cm-activeLineGutter { background-color: #1c1c1f !important; }
 .sketch-theme .cm-editor.cm-focused { outline-color: #8a8a90 !important; }
+
+/* ── Narrow screens (phones) ────────────────────────────────────────────── */
+
+/* Too narrow for the code and the canvas side by side: the code goes on top
+   and the canvas below it, each taking a share of the height, and the
+   keyboard reminder (no use without a keyboard) is hidden. */
+@media (max-width: 700px) {
+  .app { flex-direction: column; height: 100dvh; }
+  .code-col {
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    height: 42%;
+    border-right: none;
+    border-bottom: 1px solid #3a3a5e;
+  }
+  .canvas-area { min-height: 0; }
+  .shortcuts { display: none; }
+  .controls { gap: 8px 10px; padding: 8px 10px; }
+}
